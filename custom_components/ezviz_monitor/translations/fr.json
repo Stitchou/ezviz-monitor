@@ -1,0 +1,11 @@
+{
+  "config": {
+    "step": {
+      "user":{"title":"Compte EZVIZ", "description":"Connectez votre compte EZVIZ (cloud européen). Lecture seule de l’inventaire des appareils.","data":{"username":"Adresse e-mail EZVIZ","password":"Mot de passe"}},
+      "mfa":{"title":"Code de vérification", "description":"Saisissez le code reçu d’EZVIZ.","data":{"code":"Code"}}
+    },
+    "error":{"cannot_connect":"Connexion à EZVIZ impossible.","invalid_auth":"Authentification impossible.","invalid_code":"Vérification impossible.","mfa_unavailable":"EZVIZ n’a pas envoyé de code. Vérifiez le compte dans l’application officielle."},
+    "abort":{"already_configured":"Ce compte est déjà configuré.","no_devices":"Aucun appareil sur batterie détecté.","wrong_account":"Utilisez le compte d’origine.","reauth_successful":"Session renouvelée."}
+  },
+  "options":{"step":{"init":{"title":"Fréquence de consultation", "description":"Une consultation cloud groupée pour tous les appareils. Minimum 5 minutes.","data":{"interval_minutes":"Intervalle (minutes)"}}}}
+}

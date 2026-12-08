@@ -1,0 +1,11 @@
+# Extrait à adapter à DomoStitch, après vérification des entity_id dans HA.
+# Accueil : ajouter à watch.
+watch:
+  - name: Visio entrée
+    entity: sensor.ezviz_ep3x_pro_battery
+    icon: mdi:doorbell-video
+    unit: '%'
+  - name: Écran SD7
+    entity: sensor.ezviz_sd7_battery
+    icon: mdi:monitor
+    unit: '%'

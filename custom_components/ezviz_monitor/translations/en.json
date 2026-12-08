@@ -1,0 +1,11 @@
+{
+  "config": {
+    "step": {
+      "user": {"title":"EZVIZ account", "description":"Connect your EZVIZ account (European cloud). This integration reads device inventory only.", "data":{"username":"EZVIZ email", "password":"Password"}},
+      "mfa": {"title":"Verification code", "description":"Enter the verification code received from EZVIZ.", "data":{"code":"Code"}}
+    },
+    "error":{"cannot_connect":"Could not connect to EZVIZ.","invalid_auth":"Authentication failed.","invalid_code":"Verification failed.","mfa_unavailable":"EZVIZ did not send a verification code. Check your account in the official app."},
+    "abort":{"already_configured":"This account is already configured.","no_devices":"No battery device was found.","wrong_account":"Use the original account.","reauth_successful":"Session renewed."}
+  },
+  "options":{"step":{"init":{"title":"Polling interval", "description":"One cloud inventory update for all devices. Minimum 5 minutes.", "data":{"interval_minutes":"Interval (minutes)"}}}}
+}
