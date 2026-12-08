@@ -63,6 +63,24 @@ class TestParser(unittest.TestCase):
         result=parser.parse_inventory({'A':raw})['A']
         self.assertEqual(result['wifi_signal'],88)
         self.assertEqual(result['wifi_ssid'],'Cudy-Entree')
+    def test_wifi_section_actual_key(self):
+        raw=fixture('Visio entrée',95)
+        raw['WIFI']={'signal':'88','ssid':'Cudy-Entree'}
+        result=parser.parse_inventory({'A':raw})['A']
+        self.assertEqual(result['wifi_signal'],88)
+        self.assertEqual(result['wifi_ssid'],'Cudy-Entree')
+    def test_wifi_generic_signal_not_used(self):
+        raw=fixture('SD7',94)
+        raw['STATUS']['signal']=88
+        self.assertIsNone(parser.parse_inventory({'A':raw})['A']['wifi_signal'])
+    def test_wifi_zero(self):
+        raw=fixture('SD7',94)
+        raw['WIFI']={'signal':0,'ssid':'wifi'}
+        self.assertEqual(parser.parse_inventory({'A':raw})['A']['wifi_signal'],0)
+    def test_wifi_invalid(self):
+        raw=fixture('SD7',94)
+        raw['WIFI']={'signal':200,'ssid':'wifi'}
+        self.assertIsNone(parser.parse_inventory({'A':raw})['A']['wifi_signal'])
     def test_malformed_json(self):
         raw=fixture('SD7',90)
         raw['optionals']['BatteryDetails']='[broken'

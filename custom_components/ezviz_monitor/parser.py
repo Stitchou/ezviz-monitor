@@ -92,9 +92,14 @@ def parse_inventory(raw):
                       (main.get('status') is None or integer(main.get('status'), 0, 4) == status))
         stamp = timestamp(main.get('reportTime')) if consistent else None
         source = integer(main.get('chargingType'), 0, 1)
-        wifi = first(parts, 'wifiSignal', 'wiFiSignal', 'wifiStrength')
-        wifi = integer(wifi, -120, 100)
-        ssid = first(parts, 'wifiSsid', 'ssid')
+        # EZVIZ inventory exposes WIFI.signal alongside WIFI.ssid.
+        # Do not scan generic 'signal' across unrelated sections.
+        wifi_section = device.get('WIFI')
+        wifi_section = wifi_section if isinstance(wifi_section, dict) else {}
+        wifi = integer(wifi_section.get('signal'), 0, 100)
+        if wifi is None:
+            wifi = integer(first(parts, 'wifiSignal', 'wiFiSignal', 'wifiStrength'), -120, 100)
+        ssid = wifi_section.get('ssid') or first(parts, 'wifiSsid', 'ssid')
         ident = slug(name)
         if ident == 'visio_entree' or 'ep3x' in ident or 'ep3x' in str(model).lower():
             prefix, model = 'ezviz_ep3x_pro', 'EP3x Pro'

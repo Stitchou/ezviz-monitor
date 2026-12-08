@@ -9,6 +9,13 @@ SPECS = {
     'report_time': ('Dernier relevé batterie', SensorDeviceClass.TIMESTAMP, None, None, None),
     'wifi_signal': ('Signal Wi-Fi brut', None, None, None, 'mdi:wifi'),
     'wifi_ssid': ('Réseau Wi-Fi', None, None, None, 'mdi:router-wireless'),
+    'last_poll': ('Dernière lecture du cloud', SensorDeviceClass.TIMESTAMP, None, None, None),
+    'report_age': ('Âge du relevé à la dernière lecture', None, 'h', None, 'mdi:clock-outline'),
+    'freshness': ('Fraîcheur du relevé', None, None, None, 'mdi:clock-check-outline'),
+    'history_basis': ('Base temporelle de l’historique', None, None, None, 'mdi:calendar-clock'),
+    'battery_delta_24h': ('Variation batterie 24 h', None, 'pt', None, 'mdi:delta'),
+    'battery_delta_7d': ('Variation batterie 7 jours', None, 'pt', None, 'mdi:delta'),
+    'last_charging': ('Dernière recharge observée', SensorDeviceClass.TIMESTAMP, None, None, None),
 }
 
 

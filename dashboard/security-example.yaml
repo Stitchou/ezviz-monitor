@@ -1,0 +1,82 @@
+# Cartes à ajouter dans une vue Sécurité ; adapter les identifiants si nécessaire.
+cards:
+- type: entities
+  title: EZVIZ · Visio entrée EP3x Pro
+  show_header_toggle: false
+  entities:
+  - entity: sensor.ezviz_ep3x_pro_battery
+    name: Batterie
+  - entity: binary_sensor.ezviz_ep3x_pro_charging
+    name: Recharge (dernier état connu)
+  - entity: sensor.ezviz_ep3x_pro_charge_state
+    name: État de charge
+  - entity: sensor.ezviz_ep3x_pro_source
+    name: Source déclarée (non vérifiée)
+  - entity: sensor.ezviz_ep3x_pro_report_time
+    name: Date réelle du relevé
+  - entity: sensor.ezviz_ep3x_pro_wifi_ssid
+    name: Réseau Wi-Fi
+  - entity: sensor.ezviz_ep3x_pro_wifi_signal
+    name: Signal Wi-Fi brut
+  - entity: sensor.ezviz_ep3x_pro_battery_delta_24h
+    name: Variation sur 24 h
+  - entity: sensor.ezviz_ep3x_pro_battery_delta_7d
+    name: Variation sur 7 jours
+  - entity: sensor.ezviz_ep3x_pro_last_charging
+    name: Dernière recharge observée
+  - entity: sensor.ezviz_ep3x_pro_report_age
+    name: Âge du relevé à la lecture
+  - entity: sensor.ezviz_ep3x_pro_freshness
+    name: Fraîcheur du relevé
+  - entity: sensor.ezviz_ep3x_pro_history_basis
+    name: Base temporelle (rapport ou observation HA)
+  - entity: sensor.ezviz_ep3x_pro_last_poll
+    name: Dernière lecture du cloud
+- type: entities
+  title: EZVIZ · Écran SD7
+  show_header_toggle: false
+  entities:
+  - entity: sensor.ezviz_sd7_battery
+    name: Batterie
+  - entity: binary_sensor.ezviz_sd7_charging
+    name: Recharge (dernier état connu)
+  - entity: sensor.ezviz_sd7_charge_state
+    name: État de charge
+  - entity: sensor.ezviz_sd7_source
+    name: Source déclarée (non vérifiée)
+  - entity: sensor.ezviz_sd7_report_time
+    name: Date réelle du relevé
+  - entity: sensor.ezviz_sd7_wifi_ssid
+    name: Réseau Wi-Fi
+  - entity: sensor.ezviz_sd7_wifi_signal
+    name: Signal Wi-Fi brut
+  - entity: sensor.ezviz_sd7_battery_delta_24h
+    name: Variation sur 24 h
+  - entity: sensor.ezviz_sd7_battery_delta_7d
+    name: Variation sur 7 jours
+  - entity: sensor.ezviz_sd7_last_charging
+    name: Dernière recharge observée
+  - entity: sensor.ezviz_sd7_report_age
+    name: Âge du relevé à la lecture
+  - entity: sensor.ezviz_sd7_freshness
+    name: Fraîcheur du relevé
+  - entity: sensor.ezviz_sd7_history_basis
+    name: Base temporelle (rapport ou observation HA)
+  - entity: sensor.ezviz_sd7_last_poll
+    name: Dernière lecture du cloud
+- type: history-graph
+  title: EZVIZ · Historique batterie (7 jours)
+  hours_to_show: 168
+  entities:
+  - entity: sensor.ezviz_ep3x_pro_battery
+    name: EP3x Pro
+  - entity: sensor.ezviz_sd7_battery
+    name: SD7
+- type: history-graph
+  title: EZVIZ · Historique recharge (7 jours)
+  hours_to_show: 168
+  entities:
+  - entity: binary_sensor.ezviz_ep3x_pro_charging
+    name: EP3x Pro
+  - entity: binary_sensor.ezviz_sd7_charging
+    name: SD7
