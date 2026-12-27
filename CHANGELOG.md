@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.1-rc.1
+- Prérelease de validation du workflow GitHub Actions et de sa publication automatique.
+
 ## v0.2.0
 - Lecture de `WIFI.signal` et `WIFI.ssid` avec fallback historique, signal brut sans conversion en dBm.
 - Sept nouveaux capteurs par appareil : dernière lecture cloud, âge du rapport, fraîcheur, base temporelle, variations 24 h et 7 j, dernière recharge observée.
