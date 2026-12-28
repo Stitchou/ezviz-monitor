@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.1-rc.2
+- Deuxième essai de validation de la prérelease GitHub Actions.
+
 ## v0.2.1-rc.1
 - Prérelease de validation du workflow GitHub Actions et de sa publication automatique.
 
